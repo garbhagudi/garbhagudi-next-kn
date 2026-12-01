@@ -33,6 +33,7 @@ export const getStaticProps = async ({ params }) => {
           qualification
           designation
           medicalRegNo
+          medicalRegNoTnmc
         }
       }
     `,
@@ -191,6 +192,14 @@ const Doctor = ({ doctor }) => {
                       {doctor?.medicalRegNo}
                     </span>
                   </div>
+                  {doctor?.medicalRegNoTnmc && (
+                    <div className="text-gray-700 text-lg font-content mb-2">
+                      ವೈದ್ಯಕೀಯ ನೋಂದಣಿ ಸಂಖ್ಯೆ (ಟಿಎನ್ಎಂಸಿ ):{" "}
+                      <span className="font-bold underline">
+                        {doctor?.medicalRegNoTnmc}
+                      </span>
+                    </div>
+                  )}
                   <div className="text-gray-700 text-lg font-content mb-2">
                     ತಿಳಿದಿರುವ ಭಾಷೆಗಳು:{" "}
                     <span className="font-bold underline">
