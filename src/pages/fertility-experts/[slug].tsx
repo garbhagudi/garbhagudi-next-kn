@@ -44,6 +44,7 @@ export const getStaticProps = async ({ params }) => {
   if (data?.error || !data.doctor) {
     return {
       notFound: true,
+      revalidate: 180,
     };
   }
   return {

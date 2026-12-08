@@ -38,6 +38,7 @@ export const getServerSideProps = async (pageContext) => {
   if (!data?.award) {
     return {
       notFound: true,
+      revalidate: 180,
     };
   }
 

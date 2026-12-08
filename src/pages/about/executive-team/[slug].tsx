@@ -56,6 +56,7 @@ export const getStaticProps = async ({ params }) => {
     if (!director) {
       return {
         notFound: true,
+        revalidate: 180,
       };
     }
     
@@ -69,6 +70,7 @@ export const getStaticProps = async ({ params }) => {
     console.error(`Error fetching director ${params.slug}:`, error);
     return {
       notFound: true,
+      revalidate: 180,
     };
   }
 };

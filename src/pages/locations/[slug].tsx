@@ -105,6 +105,7 @@ export const getStaticProps = async ({ params }) => {
   if (!branch) {
     return {
       notFound: true,
+      revalidate: 180,
     };
   }
   return {
