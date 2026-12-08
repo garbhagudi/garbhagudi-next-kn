@@ -32,6 +32,7 @@ export const getStaticProps = async ({ params }) => {
     if (!treatment || treatment?.error) {
       return {
         notFound: true,
+        revalidate: 180,
       };
     }
     return {
@@ -48,12 +49,14 @@ export const getStaticProps = async ({ params }) => {
       console.warn(`Rate limit hit for treatment: ${params.slug}`);
       return {
         notFound: true,
+        revalidate: 180,
       };
     }
     // For other errors, also return notFound
     console.error(`Error fetching treatment ${params.slug}:`, error);
     return {
       notFound: true,
+      revalidate: 180,
     };
   }
 };
